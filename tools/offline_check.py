@@ -42,7 +42,7 @@ CANDS = [
 ]
 BROWSER = next((c for c in CANDS if c and os.path.exists(c)), None)
 
-V = "8"                                    # 与 sw.js VERSION 同步（lint 校验；bump 走 tools/bump_version.py）
+V = "9"                                    # 与 sw.js VERSION 同步（lint 校验；bump 走 tools/bump_version.py）
 CORE_DATA = [f"data/route_data.js?v={V}", f"data/stats.js?v={V}",
              f"data/xref_qg.js?v={V}", f"data/xref_xk.js?v={V}"]
 FIRST_SHARD = f"data/text/p01.js?v={V}"     # 全书 12 片懒存，本验范围=首片（如实注明，不求全缓）
