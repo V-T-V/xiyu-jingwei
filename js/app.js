@@ -24,10 +24,15 @@ const XJAPP = (() => {
       XJBM.updateStar();
     };
     bindUI();
-    document.querySelector("#boot .go").addEventListener("click", () => {
+    const bootOff = () => {
       document.getElementById("boot").classList.add("off");
-      setTimeout(() => document.getElementById("boot").remove(), 700);
-    });
+      setTimeout(() => {
+        const b = document.getElementById("boot");
+        if (b) b.remove();
+      }, 700);
+    };
+    document.querySelector("#boot .go").addEventListener("click", bootOff);
+    if (location.search.includes("shot=")) setTimeout(bootOff, 60);  // 截图/断言直入
     document.getElementById("bookstat").textContent =
       `${XYJ.meta.countries} 国 · ${XYJ.meta.liKm.toLocaleString()} km`;
     applyHash();
@@ -45,6 +50,9 @@ const XJAPP = (() => {
       b.addEventListener("click", () => act(b.dataset.mode)));
     document.getElementById("pclose").addEventListener("click", closePanel);
     document.getElementById("statslink").addEventListener("click", () => XJSTATS.open());
+    document.getElementById("tdlink").addEventListener("click", () => {
+      location.href = "3d.html?v=" + XYJ_CONF.version.slice(1);
+    });
     document.getElementById("bmhome").addEventListener("click", () => XJBM.openPanel());
     document.getElementById("fitlink").addEventListener("click", () => {
       XJMAP.fitAll(); setMode("map");

@@ -186,7 +186,7 @@ def main():
     for e in entries:
         v = vols[e["vol"] - 1]
         near = [nt for nt in v["notes"]
-                if e["head"] - 2 <= nt["pos"] <= e["head"] + e["len"] + 40]
+                if e["head"] - 26 <= nt["pos"] <= e["head"] + e["len"] + 6]
         for nt in near:
             txt = nt["text"]
             rm = re.match(r"^旧曰?(.+)$", txt) or re.match(r"^旧谓(.+)$", txt)
@@ -195,7 +195,7 @@ def main():
             tm = re.match(r"^唐言(.+)$", txt)
             if tm and "tang" not in e:
                 e["tang"] = tm.group(1)[:10]
-            zm = re.match(r"^(北|中|东|南|西)印度境$", txt)
+            zm = re.search(r"(北|中|东|南|西)印度境", txt)
             if zm and "region" not in e:
                 e["region"] = zm.group(1) + "印度"
         e.setdefault("region", None)
@@ -301,7 +301,8 @@ def main():
                 geo = {"today": None, "pos": None, "conf": None, "cat": "国",
                        "basis": None, "src": "derived"}
             rec = {"name": a["entry"]["name"], "kind": "国",
-                   "vol": a["entry"]["vol"]}
+                   "vol": a["entry"]["vol"],
+                   "region": a["entry"].get("region")}
             rec.update(geo)
         else:
             L = a["land"]
