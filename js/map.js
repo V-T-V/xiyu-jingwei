@@ -42,23 +42,14 @@ const XJMAP = (() => {
     return d ? d + "行" : "";
   }
 
-  /* ── 折线：按 seg 分色；跳段断线 ─────────────────── */
+  /* ── 折线：逐边（相邻锚点一对一边），边标方位里数；跳段断线 ── */
   function render() {
     lineLayer.clearLayers(); dotLayer.clearLayers();
     const pts = XYJ.seq.filter(a => a.pos);
-    for (const [color, seg] of [[SEG_COLOR[1], 1], [SEG_COLOR[2], 2]]) {
-      let run = [];
-      let prev = null;
-      for (const a of pts) {
-        if (a.seg !== seg) continue;
-        if (prev && !a.jump) run.push(a.pos);
-        else {
-          if (run.length > 1) drawRun(run, color, seg, prev);
-          run = [a.pos];
-        }
-        prev = a;
-      }
-      if (run.length > 1) drawRun(run, color, seg, prev);
+    let prev = null;
+    for (const a of pts) {
+      if (prev && !a.jump && prev.seg === a.seg) drawEdge(prev, a);
+      prev = a;
     }
     /* 锚点：国=大点，城/程/迹=小点；确=实心 推=描边 */
     pts.forEach(a => {
@@ -79,14 +70,20 @@ const XJMAP = (() => {
     });
   }
 
-  function drawRun(run, color, seg, lastAnchor) {
-    const line = L.polyline(run, {
-      className: "routeline", smoothFactor: .5,
-      color, weight: 3.2, opacity: .8,
+  function drawEdge(p, a) {
+    const line = L.polyline([p.pos, a.pos], {
+      className: "routeline", smoothFactor: 0,
+      color: SEG_COLOR[a.seg], weight: 3.2, opacity: .8,
     });
-    const nm = SEG_NAME[seg];
-    line.bindTooltip(`${nm} · ${run.length} 锚`, { direction: "top", opacity: .9 });
-    line.on("click", () => onSelect && onSelect(seg));
+    /* 边标里程：本边即 a 的入程（方位·行·里数）；原文句全文见国卡 */
+    const d = dirLabel(a.legs);
+    const li = a.li
+      ? `${d}${a.li}里 ≈ ${Math.round(a.li * XYJ.meta.li2km)}km`
+      : "原文未记里数（连程）";
+    line.bindTooltip(
+      `${p.name} → ${a.name}<br><span style="opacity:.85">${li}</span>`,
+      { direction: "top", opacity: .95, className: "ftip" });
+    line.on("click", () => onDotClick && onDotClick(a));
     line.addTo(lineLayer);
   }
 

@@ -2,16 +2,16 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
 <Document>
 <name>西域经纬 · 玄奘路线</name>
-<description>大唐西域记 148 锚点（138 国 + 10 地标）· 方位里数链 99 段 68204 里≈36148km · 坐标 src=derived 考订示意</description>
+<description>大唐西域记 148 锚点（138 国 + 10 地标）· 方位里数链 105 段 70154 里≈37182km · 坐标 src=derived 考订示意</description>
 <Placemark><name>高昌（行程起点）</name><description>今新疆吐鲁番高昌故城 · conf=确</description><Point><coordinates>89.19,42.85,0</coordinates></Point></Placemark>
 <Placemark><name>阿耆尼国</name><description>今新疆焉耆回族自治县 · conf=确</description><Point><coordinates>86.57,42.06,0</coordinates></Point></Placemark>
 <Placemark><name>屈支国</name><description>今新疆库车市 · 900里 · conf=确</description><Point><coordinates>82.96,41.72,0</coordinates></Point></Placemark>
 <Placemark><name>跋禄迦国</name><description>今新疆阿克苏市 · 600里 · conf=确</description><Point><coordinates>80.26,41.17,0</coordinates></Point></Placemark>
-<Placemark><name>凌山</name><description>今新疆乌什县别迭里山口一带 · conf=推</description><Point><coordinates>80.1,42.2,0</coordinates></Point></Placemark>
-<Placemark><name>大清池</name><description>今吉尔吉斯斯坦伊塞克湖 · conf=确</description><Point><coordinates>77.15,42.43,0</coordinates></Point></Placemark>
-<Placemark><name>素叶水城</name><description>今吉尔吉斯斯坦托克马克（阿克贝希姆） · conf=确</description><Point><coordinates>75.3,42.84,0</coordinates></Point></Placemark>
-<Placemark><name>千泉</name><description>今哈萨克斯坦明布拉克一带 · conf=推</description><Point><coordinates>74.2,42.95,0</coordinates></Point></Placemark>
-<Placemark><name>呾逻私城</name><description>今哈萨克斯坦塔拉兹 · conf=确</description><Point><coordinates>71.37,42.9,0</coordinates></Point></Placemark>
+<Placemark><name>凌山</name><description>今新疆乌什县别迭里山口一带 · 300里 · conf=推</description><Point><coordinates>80.1,42.2,0</coordinates></Point></Placemark>
+<Placemark><name>大清池</name><description>今吉尔吉斯斯坦伊塞克湖 · 400里 · conf=确</description><Point><coordinates>77.15,42.43,0</coordinates></Point></Placemark>
+<Placemark><name>素叶水城</name><description>今吉尔吉斯斯坦托克马克（阿克贝希姆） · 500里 · conf=确</description><Point><coordinates>75.3,42.84,0</coordinates></Point></Placemark>
+<Placemark><name>千泉</name><description>今哈萨克斯坦明布拉克一带 · 400里 · conf=推</description><Point><coordinates>74.2,42.95,0</coordinates></Point></Placemark>
+<Placemark><name>呾逻私城</name><description>今哈萨克斯坦塔拉兹 · 150里 · conf=确</description><Point><coordinates>71.37,42.9,0</coordinates></Point></Placemark>
 <Placemark><name>笯赤建国</name><description>今哈萨克斯坦塔什干东北努尔肯特一带 · 50里 · conf=推</description><Point><coordinates>69.4,41.25,0</coordinates></Point></Placemark>
 <Placemark><name>赭时国</name><description>今乌兹别克斯坦塔什干 · 200里 · conf=确</description><Point><coordinates>69.24,41.3,0</coordinates></Point></Placemark>
 <Placemark><name>㤄捍国</name><description>今乌兹别克斯坦塔什干西南一带 · conf=推</description><Point><coordinates>68.6,40.6,0</coordinates></Point></Placemark>
@@ -148,7 +148,7 @@
 <Placemark><name>佉沙国</name><description>今新疆喀什市 · 500里 · conf=确</description><Point><coordinates>75.99,39.47,0</coordinates></Point></Placemark>
 <Placemark><name>斫句迦国</name><description>今新疆叶城一带 · 500里 · conf=推</description><Point><coordinates>77.42,37.88,0</coordinates></Point></Placemark>
 <Placemark><name>瞿萨旦那国</name><description>今新疆和田（于阗） · 800里 · conf=确</description><Point><coordinates>79.92,37.11,0</coordinates></Point></Placemark>
-<Placemark><name>尼壤城</name><description>今新疆民丰县尼雅遗址 · conf=确</description><Point><coordinates>82.75,37.07,0</coordinates></Point></Placemark>
+<Placemark><name>尼壤城</name><description>今新疆民丰县尼雅遗址 · 200里 · conf=确</description><Point><coordinates>82.75,37.07,0</coordinates></Point></Placemark>
 <Placemark><name>大流沙</name><description>今塔克拉玛干沙漠（南缘道） · conf=推</description><Point><coordinates>83.5,38.3,0</coordinates></Point></Placemark>
 <Placemark><name>京邑长安（归抵）</name><description>今陕西西安（唐长安城） · conf=确</description><Point><coordinates>108.9,34.27,0</coordinates></Point></Placemark>
 <Placemark><name>段线</name><Style><LineStyle><color>502f5d70</color><width>3</width></LineStyle></Style><LineString><coordinates>89.19,42.85,0 86.57,42.06,0 82.96,41.72,0 80.26,41.17,0 80.1,42.2,0 77.15,42.43,0 75.3,42.84,0 74.2,42.95,0 71.37,42.9,0 69.4,41.25,0 69.24,41.3,0 68.6,40.6,0 67.85,40.12,0 66.96,39.65,0 67.3,39.7,0 66.75,39.53,0 66.83,39.48,0 64.6,39.95,0 64.42,39.77,0 64.1,40.08,0 61.0,41.55,0 66.83,39.12,0 67.28,37.23,0 67.9,38.27,0 67.95,36.7,0 68.7,36.4,0 68.5,35.3,0 69.0,37.9,0 69.7,37.9,0 70.7,38.3,0 68.74,36.25,0 69.4,36.9,0 67.72,36.62,0 66.9,36.76,0 66.9,36.5,0 64.78,35.92,0 64.6,36.2,0 68.42,33.55,0 67.83,34.82,0 69.32,34.99,0 70.15,34.68,0 70.45,34.42,0 71.55,34.01,0 72.36,34.85,0 74.31,35.92,0 72.8,33.75,0 72.5,33.98,0 73.22,34.15,0 74.8,34.08,0 74.1,33.77,0 74.3,33.38,0 73.11,30.57,0 75.92,31.53,0 75.58,31.33,0 77.11,31.96,0 74.61,30.92,0 76.6,27.55,0 77.67,27.49,0 76.82,29.98,0 77.55,29.97,0 78.13,29.37,0 78.7,30.08,0 78.96,29.21,0 79.65,28.83,0 78.9,27.9,0 79.2,27.33,0 79.92,27.05,0 82.2,26.8,0 81.77,25.42,0 81.85,25.44,0 81.38,25.33,0 82.2,26.26,0 82.0,27.52,0 83.05,27.54,0 83.9,27.47,0 83.9,26.74,0 82.98,25.32,0 83.58,25.58,0 85.11,25.99,0 85.9,26.16,0 85.32,27.7,0 85.14,25.61,0 85.44,25.13,0 86.3,25.1,0 87.0,25.25,0 87.83,25.29,0 89.37,24.98,0 91.74,26.14,0 91.18,23.46,0 87.93,22.3,0 88.25,23.7,0 85.82,20.3,0 84.79,19.39,0 83.9,18.3,0 81.63,21.25,0 80.5,16.5,0 80.36,16.54,0</coordinates></LineString></Placemark>

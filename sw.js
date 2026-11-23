@@ -3,7 +3,7 @@
    （首开后十二卷离线）· TILES 瓦片限额存（stale-while-revalidate）
    VERSION 与 index.html 的 ?v 同步递增（当前 v1）。 */
 
-const VERSION = "v8";
+const VERSION = "v9";
 const SHELL = `xyj-${VERSION}-shell`;
 const TEXTS = `xyj-${VERSION}-texts`;
 const TILES = `xyj-${VERSION}-tiles`;
@@ -11,18 +11,18 @@ const TILE_CAP = 1200;
 
 const SHELL_FILES = [
   "./", "./index.html", "./3d.html", "./manifest.json",
-  "./css/main.css?v=8",
-  "./vendor/maplibre-gl.js?v=8", "./vendor/maplibre-gl.css?v=8",
-  "./data/stats.js?v=8",
-  "./data/xref_qg.js?v=8", "./data/xref_xk.js?v=8",
-  "./js/xref.js?v=8",
+  "./css/main.css?v=9",
+  "./vendor/maplibre-gl.js?v=9", "./vendor/maplibre-gl.css?v=9",
+  "./data/stats.js?v=9",
+  "./data/xref_qg.js?v=9", "./data/xref_xk.js?v=9",
+  "./js/xref.js?v=9",
   "./vendor/leaflet.js", "./vendor/leaflet.css",
-  "./data/route_data.js?v=8",
+  "./data/route_data.js?v=9",
   "./icons/icon-192.png", "./icons/icon-512.png",
-  "./js/config.js?v=8", "./js/map.js?v=8", "./js/rail.js?v=8",
-  "./js/reader.js?v=8", "./js/search.js?v=8",
-  "./js/stats.js?v=8", "./js/bookmarks.js?v=8",
-  "./js/app.js?v=8", "./js/ftworker.js",
+  "./js/config.js?v=9", "./js/map.js?v=9", "./js/rail.js?v=9",
+  "./js/reader.js?v=9", "./js/search.js?v=9",
+  "./js/stats.js?v=9", "./js/bookmarks.js?v=9",
+  "./js/app.js?v=9", "./js/ftworker.js",
 ];
 
 self.addEventListener("install", e => {

@@ -239,7 +239,8 @@ def main():
         或 方位+至）；legs 取该动词紧前方 60 字尾窗内，窗内再截去更早的
         至/曰/届（属前一子行程/叙事）"""
         best = None
-        for m in target_rx.finditer(full, max(0, target_pos - 200), target_pos + 2):
+        for m in target_rx.finditer(full, max(0, target_pos - 200),
+                                    target_pos + len(target_name) + 2):
             i = m.start()
             if i == 0 or target_pos - i > 200:
                 continue
