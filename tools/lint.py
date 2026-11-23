@@ -12,6 +12,9 @@
   7  manifest     icons 存在
   8  锚点字段完备 pos/today/basis/conf/src 逐条非空（国条目）
   9  阅读层       data/read/v01..12.js 与 data/text/p01..12.js 齐
+ 10  论文哨兵     ANALYSIS.md 改动而 PDF 未重排即红（60s 容差）
+ 11  互查桥       宋云桥 20 站对照+5 对读+深链前缀 · 霞客桥 ≥3 组+深链前缀
+ 12  导出口径     CSV(BOM)/KML/GeoJSON 三格式齐 · 行数=锚点数
 """
 import json
 import os
@@ -118,6 +121,50 @@ def main():
     mf = read("manifest.json")
     for ico in re.findall(r'"icons/[^"]+"', mf):
         ok(os.path.exists(os.path.join(ROOT, ico.strip('"'))), f"manifest 图标缺失: {ico}")
+
+    # ── 10 论文哨兵（ANALYSIS.md 改动而 PDF 未重排即红，60s 容差） ──
+    ana = os.path.join(ROOT, "docs", "ANALYSIS.md")
+    pdf = os.path.join(ROOT, "docs", "西域经纬-论文.pdf")
+    ok(os.path.isfile(pdf), "docs/西域经纬-论文.pdf 缺失——跑 tools/build_paper_pdf.py")
+    if os.path.isfile(pdf) and os.path.isfile(ana):
+        ok(os.path.getmtime(pdf) >= os.path.getmtime(ana) - 60,
+           "ANALYSIS.md 已改动而论文 PDF 未重排——python tools/build_paper_pdf.py")
+
+    # ── 11 互查桥 ──
+    for f, key in [("data/xref_qg.js", "XYJ_QG"), ("data/xref_xk.js", "XYJ_XK")]:
+        fp = os.path.join(ROOT, f)
+        ok(os.path.isfile(fp), f"{f} 缺失——跑 tools/build_xref_*.py")
+        if os.path.isfile(fp):
+            t = open(fp, encoding="utf-8").read()
+            B = json.loads(re.search(r"window\." + key + r" = (\{.*\});",
+                                     t, re.S).group(1))
+            if key == "XYJ_QG":
+                ok(B["meta"]["pairs"] >= 12, f"宋云桥配对 {B['meta']['pairs']} < 12")
+                ok(B["meta"]["syStops"] == 20, "宋云桥应 20 站全量对照")
+                ok(len(B["examples"]) == 5, "宋云桥对读样例应 5 组")
+                ok(B["meta"]["pairs"] + B["meta"]["unmatched"] == 20,
+                   "宋云桥 配对+未配 ≠ 20")
+                hrefs = [e["sy"]["href"] for e in B["examples"]]
+                ok(hrefs and all(h.startswith("../LYGL/#m=west") for h in hrefs),
+                   "宋云桥深链须 ../LYGL/#m=west 前缀（实读 LYGL applyHash 验证）")
+            else:
+                ok(len(B["pairs"]) >= 3, f"霞客桥对读 {len(B['pairs'])} < 3 组")
+                hrefs = [p2["xk"]["href"] for p2 in B["pairs"]]
+                ok(hrefs and all(h.startswith("../XXK/#trip=") for h in hrefs),
+                   "霞客桥深链须 ../XXK/#trip= 前缀（实读 XXK applyHash 验证）")
+
+    # ── 12 导出口径 ──
+    exp = os.path.join(ROOT, "docs", "export")
+    for f in ["西域经纬-国表.csv", "西域经纬-路线.kml", "西域经纬-路线.geojson"]:
+        ok(os.path.isfile(os.path.join(exp, f)), f"docs/export/{f} 缺失")
+    csvp = os.path.join(exp, "西域经纬-国表.csv")
+    if os.path.isfile(csvp):
+        raw = open(csvp, "rb").read()
+        ok(raw[:3] == b"\xef\xbb\xbf", "CSV 应带 BOM")
+        n_rows = raw.decode("utf-8-sig").count("\n") - 1
+        ok(n_rows == len(X["seq"]),
+           f"CSV 行数 {n_rows} ≠ 锚点数 {len(X['seq'])}——重跑 export_data.py")
+        ok("阿耆尼国" in raw.decode("utf-8-sig"), "CSV 首卷国缺失")
 
     # ── 9 阅读层/检索层 ──
     for i in range(1, 13):
