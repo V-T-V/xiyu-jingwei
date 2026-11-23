@@ -105,11 +105,21 @@ def data_asserts():
         assert nm in names, f"深链目标缺失: {nm}"
 
 
+def sums_check():
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8",
+                        os.path.join(ROOT, "tools", "build_sums.py"), "--check"],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace")
+    print(r.stdout.strip())
+    assert r.returncode == 0, "SHA256SUMS 账目过期"
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     step("lint 静态检查", lint)
     step("数据断言（12 项）", data_asserts)
+    step("SHA256SUMS 对账", sums_check)
     print("=" * 46)
     if fails:
         print(f"✗ {len(fails)} 项失败：{fails}")
