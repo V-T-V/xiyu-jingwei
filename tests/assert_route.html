@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>西域经纬 · 舆图断言</title>
+<style>
+body{font-family:KaiTi,serif;background:#3d2620;color:#f2ede0;padding:24px;line-height:1.8}
+h2{font-weight:400;letter-spacing:4px;border-bottom:1px solid #c28a5b;padding-bottom:6px}
+.pass{color:#9fae8d}.fail{color:#e08a7e;font-weight:bold}
+li{list-style:none;margin:4px 0}
+#map{height:340px;border:1px solid #6e3d18;margin:10px 0}
+</style>
+<link rel="stylesheet" href="../vendor/leaflet.css?v=4">
+</head>
+<body>
+<h2>舆图断言 · 玄奘路线渲染</h2>
+<div id="map"></div>
+<ul id="out"></ul>
+<script src="../vendor/leaflet.js"></script>
+<script src="../data/route_data.js?v=4"></script>
+<script src="../js/config.js?v=4"></script>
+<script src="../js/map.js?v=4"></script>
+<script>
+const out = document.getElementById("out");
+let bad = 0;
+function assert(cond, label) {
+  const li = document.createElement("li");
+  li.textContent = (cond ? "✓ " : "✗ ") + label;
+  li.className = cond ? "pass" : "fail";
+  if (!cond) bad++;
+  out.appendChild(li);
+}
+XJMAP.init();
+XJMAP.render();
+setTimeout(() => {
+  const container = document.getElementById("map");
+  const paths = container.querySelectorAll("path.routeline").length;
+  assert(paths >= 2, `路线折线 ${paths} 段 ≥ 2（去程+归程，跳段再分）`);
+  const dots = container.querySelectorAll("path.leaflet-interactive").length;
+  assert(dots >= 140, `交互锚点 SVG ${dots} ≥ 140`);
+  /* 选中态：朱点高亮 */
+  const q = XYJ.seq.find(a => a.name === "屈支国");
+  XJMAP.select(q, { fly: false });
+  assert(XJMAP.selected === "屈支国", "select 屈支国 → selected 状态");
+  XJMAP.mark(q, false);
+  assert(XJMAP.map.getCenter().lat > 30, "地图中心已随选中锚（含默认 4 级）");
+  /* fitAll */
+  XJMAP.fitAll();
+  const b = XJMAP.map.getBounds();
+  assert(b.getNorth() > 42 && b.getSouth() < 8, "全图边界覆盖天山—僧伽罗");
+  /* 深链目标名唯一性抽验（前端 #g= 定位依赖） */
+  const names = XYJ.seq.map(a => a.name);
+  assert(new Set(names).size === names.length, "锚点名无重复（#g= 深链无歧义）");
+  document.title = bad ? "FAIL" : "PASS";
+}, 600);
+</script>
+</body>
+</html>

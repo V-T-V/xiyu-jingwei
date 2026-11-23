@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>西域经纬 · 检索断言</title>
+<style>
+body{font-family:KaiTi,serif;background:#3d2620;color:#f2ede0;padding:24px;line-height:1.8}
+h2{font-weight:400;letter-spacing:4px;border-bottom:1px solid #c28a5b;padding-bottom:6px}
+.pass{color:#9fae8d}.fail{color:#e08a7e;font-weight:bold}
+li{list-style:none;margin:4px 0}
+</style>
+</head>
+<body>
+<h2>全文检索断言 · Worker 懒加载分片</h2>
+<ul id="out"></ul>
+<script src="../js/ftworker.js"></script>
+<script>
+const out = document.getElementById("out");
+let bad = 0, done = 0;
+function assert(cond, label) {
+  const li = document.createElement("li");
+  li.textContent = (cond ? "✓ " : "✗ ") + label;
+  li.className = cond ? "pass" : "fail";
+  if (!cond) bad++;
+  out.appendChild(li);
+}
+function finish() {
+  done++;
+  if (done >= 3) document.title = bad ? "FAIL" : "PASS";
+}
+/* 直连 Worker 协议（与 search.js 同口径：texts={n,t}） */
+const w = new Worker("../js/ftworker.js");
+const hits = {};
+let loaded = 0;
+for (let v = 1; v <= 12; v++) {
+  const s = document.createElement("script");
+  s.src = `../data/text/p${String(v).padStart(2, "0")}.js`;
+  s.onload = () => {
+    hits[v] = window.XYJTEXT[v];
+    if (++loaded === 12) {
+      w.postMessage({ q: "屈支", texts: window.XYJTEXT, seq: 1 });
+      w.postMessage({ q: "那烂陀", texts: window.XYJTEXT, seq: 2 });
+      w.postMessage({ q: "不存在之词组", texts: window.XYJTEXT, seq: 3 });
+    }
+  };
+  document.head.appendChild(s);
+}
+window.XYJTEXT = window.XYJTEXT || {};
+w.onmessage = e => {
+  const { seq, hits: h } = e.data;
+  if (seq === 1) {
+    assert(h.length >= 3 && h[0].vol === 1, `「屈支」命中 ${h.length} 处，首见卷${h[0] && h[0].vol}`);
+    assert(h.every(x => x.ctx.includes("屈支")), "命中上下文均含检索词");
+    finish();
+  } else if (seq === 2) {
+    assert(h.length >= 1 && h.some(x => x.vol >= 8), `「那烂陀」命中 ${h.length} 处（卷八/九域）`);
+    finish();
+  } else {
+    assert(h.length === 0, "无结果词组返回空集");
+    finish();
+  }
+};
+setTimeout(() => {
+  assert(document.title !== "FAIL", "检索三问未超时");
+  document.title = bad ? "FAIL" : "PASS";
+}, 5000);
+</script>
+</body>
+</html>

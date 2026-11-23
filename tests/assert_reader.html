@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>西域经纬 · 循读断言</title>
+<style>
+body{font-family:KaiTi,serif;background:#3d2620;color:#f2ede0;padding:24px;line-height:1.8}
+h2{font-weight:400;letter-spacing:4px;border-bottom:1px solid #c28a5b;padding-bottom:6px}
+.pass{color:#9fae8d}.fail{color:#e08a7e;font-weight:bold}
+li{list-style:none;margin:4px 0}
+#pbody{max-height:240px;overflow:auto;border:1px solid #6e3d18;padding:8px;font-size:13px;
+  background:#f2ede0;color:#2e2a26;display:none}
+</style>
+</head>
+<body>
+<h2>循行而读断言 · 卷→国滚动联动</h2>
+<ul id="out"></ul>
+<div id="panel"><div class="vtitle"><div class="vname" id="vname"></div><div class="vseal" id="vseal">行</div></div><div id="pmeta"></div><div id="pbody"></div></div>
+<div id="readerbar"></div>
+<div id="rprog" style="display:none"></div>
+<script src="../data/route_data.js?v=4"></script>
+<script>window.XYJ_READ = {}; window.XYJTEXT = {};</script>
+<script src="../js/config.js?v=4"></script>
+<script src="../js/reader.js?v=4"></script>
+<script>
+const out = document.getElementById("out");
+let bad = 0, marks = [];
+function assert(cond, label) {
+  const li = document.createElement("li");
+  li.textContent = (cond ? "✓ " : "✗ ") + label;
+  li.className = cond ? "pass" : "fail";
+  if (!cond) bad++;
+  out.appendChild(li);
+}
+XJREADER.onEntry = (v, i, a) => marks.push([v, i, a.name]);
+XJREADER.open(1, 1).then(() => {
+  const data = window.XYJ_READ[1];
+  assert(data.items.length === 34, `卷一条目 ${data.items.length} = 34`);
+  const dom = document.querySelectorAll("#pbody .entry").length;
+  assert(dom === 34, `DOM 条目 ${dom} = 34`);
+  const cur = document.querySelector("#pbody .entry.cur");
+  assert(cur && cur.dataset.i === "1", "open(1,1) → 第 2 条目（屈支国）高亮");
+  assert(marks.length > 0 && marks[0][2] === "屈支国", "滚动联动回调 → 屈支国");
+  assert(XJREADER.vol === 1 && XJREADER.idx === 1, "当前 卷1·序1");
+  /* 前后导航 */
+  XJREADER.gotoIdx(0, false, true);
+  assert(XJREADER.idx === 0 && marks[marks.length - 1][2] === "阿耆尼国", "gotoIdx(0) → 阿耆尼国");
+  XJREADER.gotoIdx(33, false, true);
+  assert(XJREADER.idx === 33 && marks[marks.length - 1][2] === "迦毕试国", "gotoIdx(33) → 迦毕试国（卷一末）");
+  /* 注释层渲染 */
+  const notes = document.querySelectorAll("#pbody .note").length;
+  assert(notes > 5, `音义注小字 ${notes} > 5 条`);
+  /* 换卷 */
+  return XJREADER.open(12, 0);
+}).then(() => {
+  assert(XJREADER.vol === 12 && window.XYJ_READ[12].items.length === 22,
+    "卷十二 22 条目（归程）懒加载");
+  document.title = bad ? "FAIL" : "PASS";
+}).catch(e => {
+  assert(false, "阅读层加载异常: " + e.message);
+  document.title = "FAIL";
+});
+</script>
+</body>
+</html>

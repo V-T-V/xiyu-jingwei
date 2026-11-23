@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>西域经纬 · 大唐西域记百三十八国</title>
+<meta name="description" content="唐·玄奘译述·辩机撰《大唐西域记》数字人文平台——十二卷百三十八国、方位里数链、玄奘去归程路线舆图、循行而读、全文检索（四库 kanripo KR2k0137）">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css?v=4">
+<link rel="stylesheet" href="css/main.css?v=4">
+</head>
+<body>
+
+<div id="map"></div>
+<div class="paper-wash"></div>
+
+<!-- 顶栏 · 模式 -->
+<nav id="modes">
+  <button class="mode active" data-mode="map">舆图</button><span>·</span>
+  <button class="mode" data-mode="read">循行</button><span>·</span>
+  <button class="mode" data-mode="stats">计量</button><span>·</span>
+  <button class="mode" data-mode="about">关于</button>
+</nav>
+<div id="searchwrap">
+  <input id="search" type="text" placeholder="检十二卷百三十八国——地名·伽蓝·物产，如 屈支 / 那烂陀 / 葱岭" autocomplete="off">
+  <div id="sresults"></div>
+</div>
+<aside id="rail">
+  <div class="rt" id="railtitle">卷国纲目<small id="railsub">十二卷 · 138 国 + 地标（循原文序）</small></div>
+  <div id="raillist"></div>
+</aside>
+
+<!-- 右幅 · 面板 -->
+<section id="panel">
+  <button id="pclose" title="收起">✕</button>
+  <div class="vtitle"><div class="vname" id="vname"></div><div class="vseal" id="vseal">行</div></div>
+  <div id="pmeta"></div>
+  <div id="pbody"></div>
+</section>
+
+<div id="readerbar" class="hidden">
+  <button id="rprev" title="前一国">◀ 前</button>
+  <div id="rprog">循行而读</div>
+  <button id="rnext" title="后一国">后 ▶</button>
+  <button id="rbm" title="收藏当前条目（书签）">☆ 收藏</button>
+  <button id="rtts" title="自当前条朗读：循行听书">▷ 朗读</button>
+</div>
+
+<footer id="fbar">
+  <button class="ftool" id="fitlink" title="全图俯瞰：去程+归程">⌖ 全图</button>
+  <button class="ftool" id="statslink" title="西行计量">△ 计量</button>
+  <button class="ftool" id="bmhome" title="书签收藏（本机持久化，上限30）">☆ 书签<i id="bmcount"></i></button>
+  <button class="ftool" id="tilelink" title="底图切换：地形 ↔ 影像">▤ 地形</button>
+  <button class="ftool" id="nightlink" title="夜读模式（墨色护眼）">☾ 夜读</button>
+  <span class="sep"></span><span id="modelabel">舆图</span><span class="sep"></span>
+  <span id="modenote">百三十八国 · 万里取经路见于图</span>
+  <span class="sep"></span><span class="fb" id="bookstat"></span>
+  <div class="right"><span id="swstate" title="Service Worker 就绪后：十二卷与已览瓦片离线可用" style="display:none"></span><span>文本 · 四库 KR2k0137 十二卷</span><span>底图 · Esri World Physical</span></div>
+</footer>
+
+<!-- 序幕 -->
+<div id="boot">
+  <div class="bt">
+    <div class="seal-row"><span class="bseal">西</span><span class="bseal b2">域</span></div>
+    <h1>西域经纬</h1>
+    <p class="sub">唐 · 玄奘译述 · 辩机撰《大唐西域记》· 十二卷 · 百三十八国</p>
+    <div class="route"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="quote">「出高昌故地，自近者始，曰阿耆尼国……十九年春正月达于京邑。」</p>
+    <button class="go">入 图</button>
+    <p class="hint">循行而读 · 万里路线舆图 · 方位里数链 · 全文检索</p>
+  </div>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="data/route_data.js?v=4"></script>
+<script>window.XYJ_READ = {}; window.XYJTEXT = {};</script>
+<script src="js/config.js?v=4"></script>
+<script src="js/map.js?v=4"></script>
+<script src="js/rail.js?v=4"></script>
+<script src="js/reader.js?v=4"></script>
+<script src="js/search.js?v=4"></script>
+<script src="js/stats.js?v=4"></script>
+<script src="js/bookmarks.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+</body>
+</html>

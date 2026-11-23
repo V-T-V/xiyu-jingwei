@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>西域经纬 · 数据断言</title>
+<style>
+body{font-family:KaiTi,serif;background:#3d2620;color:#f2ede0;padding:24px;line-height:1.8}
+h2{font-weight:400;letter-spacing:4px;border-bottom:1px solid #c28a5b;padding-bottom:6px}
+.pass{color:#9fae8d}.fail{color:#e08a7e;font-weight:bold}
+li{list-style:none;margin:4px 0}
+</style>
+</head>
+<body>
+<h2>数据断言 · 西域经纬</h2>
+<ul id="out"></ul>
+<script src="../data/route_data.js?v=4"></script>
+<script>
+const out = document.getElementById("out");
+let n = 0, bad = 0;
+function assert(cond, label) {
+  n++;
+  const li = document.createElement("li");
+  li.textContent = (cond ? "✓ " : "✗ ") + label;
+  li.className = cond ? "pass" : "fail";
+  if (!cond) bad++;
+  out.appendChild(li);
+}
+const m = XYJ.meta;
+assert(m.entries === 139 && m.countries === 138,
+  `条目 ${m.entries} / 国 ${m.countries} = 139/138（摩揭陀跨卷八上九下）`);
+assert(m.anchors === 148 && m.anchoredCoord === 148,
+  `锚点 ${m.anchors} 全有坐标`);
+assert(m.confQu + m.confTui === m.anchors, `确 ${m.confQu} + 推 ${m.confTui} = ${m.anchors}`);
+assert(m.confQu >= 50, `确级 ${m.confQu} ≥ 50`);
+assert(m.legsParsed >= 95, `里程段 ${m.legsParsed} ≥ 95`);
+assert(m.liParsed >= 60000 && m.liParsed <= 80000,
+  `文中记程 ${m.liParsed} 里（≈${m.liKm} km）在 6-8 万`);
+assert(m.chars >= 95000 && m.chars <= 110000, `净文 ${m.chars} 字在 9.5-11 万`);
+assert(m.notes === 933, `双行音义注 ${m.notes} = 933`);
+assert(XYJ.seq[0].name.startsWith("高昌"), "链首 = 高昌（出高昌故地）");
+assert(XYJ.seq[XYJ.seq.length - 1].name.startsWith("京邑"), "链尾 = 京邑长安（达于京邑）");
+const q = XYJ.seq.find(a => a.name === "屈支国");
+assert(q && q.li === 900, `屈支国入程 ${q && q.li} = 900 里（西南二百+七百两段）`);
+const nal = XYJ.seq.find(a => a.name.startsWith("那烂陀"));
+assert(nal && nal.pos[0] > 24 && nal.pos[0] < 26 && nal.pos[1] > 84 && nal.pos[1] < 87,
+  "那烂陀坐标在比哈尔（25.1, 85.4 邻域）");
+const fields = XYJ.seq.every(a => a.src === "derived" && a.basis && a.today &&
+  (a.conf === "确" || a.conf === "推") && a.pos);
+assert(fields, "148 锚点字段完备（src/today/basis/conf/pos）");
+const jumps = XYJ.seq.filter(a => a.jump).length;
+assert(jumps === m.jumps && jumps <= 12, `跳段 ${jumps} ≤ 12（传闻国虚线）`);
+const seg2 = XYJ.seq.filter(a => a.seg === 2);
+assert(seg2.length >= 20 && seg2[0].name === "漕矩咤国" &&
+  seg2[seg2.length - 1].name.startsWith("京邑"), "归程段（卷十二）自漕矩咤至京邑");
+document.title = bad ? "FAIL" : "PASS";
+const sum = document.createElement("li");
+sum.textContent = `—— ${n} 项，${bad ? bad + " 红" : "全绿"}`;
+sum.className = bad ? "fail" : "pass";
+out.appendChild(sum);
+</script>
+</body>
+</html>
