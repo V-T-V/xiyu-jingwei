@@ -55,11 +55,29 @@ python run_tests.py                # lint + 数据断言全绿
 - 「唐里=0.53km」为约换算；卷帙里数有夸饰（如闻记国动辄千里），文本如实呈现。
 - 简体化为展示口径；原始 mandoku 存档 `data_raw/`（不随库分发）。
 
+## P2 交付（v0.3.x）
+
+- **论文**：`docs/西域经纬-论文.pdf`（figs 出自 stats；ANALYSIS.md ↔ PDF 哨兵联动——改动分析未重排即 lint 红）。
+- **导出**：`docs/export/` 西域经纬-国表.csv（BOM）/ 路线.kml / 路线.geojson
+  （国点 FeatureCollection + 路线 MultiLineString，示意坐标逐行注明）。
+- **学术账目**：`SHA256SUMS`（50 行，行尾无关口径）+ `CITATION.cff`
+  （repo=github.com/V-T-V/xiyu-jingwei，许可留白待所有者择定）。
+- **CI/审计**：`.github/workflows/ci.yml`（push/PR：回归+浏览器断言页）·
+  `audit.yml`（周六 11:00 CST `0 3 * * 6` 错峰——现有链 09:30–10:50 已满）。
+- **离线三/四验**：`python tools/offline_check.py`（SW 在位·真断网重载·数据层离线·3D 降级）。
+- **桥两座**：
+  - **伽蓝宋云桥（主桥）**：`tools/build_xref_qg.py` 读 `LYGL/data/songyun.js`（只读）——
+    玄奘 × 宋云（518–521）同域对照 14 对（haversine<150km + 概念对）+ 双行记对读 5 组 +
+    ↗`../LYGL/#m=west`（深链格式实读 LYGL applyHash 验证）；吐谷浑道 6 站如实不配。
+  - **霞客文体桥（轻量）**：`tools/build_xref_xk.py` 读 XXK 检索层（只读）——
+    雪山/沙碛/温泉/河渡 4 母题对读（国别体 × 日记体）+ ↗`../XXK/#trip=`。
+  - 桥依赖父目录同根服务（`D:\W_A_W` 起 `python -m http.server` 后 /XYJ/ /LYGL/ 同源可达）。
+
 ## 验证
 
-- `python run_tests.py`：lint 269 项 + 数据断言 12 项。
-- 浏览器断言 4 页（数据/舆图渲染/循读联动/检索 Worker）title=PASS。
-- 截图证据：`docs/img/`。
+- `python run_tests.py`：lint 302 项 + 数据断言 12 项 + SHA256SUMS 对账。
+- 浏览器断言 4 页（数据/舆图渲染/循读联动/检索 Worker）title=PASS（CI 同口径 dump-dom）。
+- 离线四验 + SwiftShader 真渲染证据：`docs/evidence/` · `docs/img/`。
 
 ## 姊妹站
 
@@ -70,3 +88,5 @@ python run_tests.py                # lint + 数据断言全绿
 ## 版本
 
 - v0.1.0（2026-11-23）：P0——抓取/解析/路线舆图/循行而读/检索/断言全绿。
+- v0.2.0（2026-11-23）：P1——文本计量/ANALYSIS/3D 形胜/夜读/TTS/书签。
+- v0.3.0（2026-11-23）：P2——论文 PDF/导出三格式/SHA256SUMS/CITATION/CI/审计/离线验/桥两座。

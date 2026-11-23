@@ -152,6 +152,8 @@ const XJAPP = (() => {
 
   function act(m) {
     if (m === "stats") return XJSTATS.open();
+    if (m === "qg") return XJXREF.openQG();
+    if (m === "xk") return XJXREF.openXK();
     if (m === "about") return openAbout();
     setMode(m);
     if (m === "map") closePanel();
@@ -277,6 +279,8 @@ ${e ? `<div class="sect"><h3>本条</h3><p class="kv">${e.chars.toLocaleString()
       return;
     }
     if (m === "stats") return XJSTATS.open();
+    if (m === "qg") return XJXREF.openQG();
+    if (m === "xk") return XJXREF.openXK();
     if (m === "bm") return XJBM.openPanel();
     if (m === "about") return openAbout();
     setMode(m && MODE_NOTE[m] ? m : "map");

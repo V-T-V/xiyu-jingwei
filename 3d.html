@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>西域经纬 · 三维形胜（帕米尔—兴都库什）</title>
-<link rel="stylesheet" href="vendor/maplibre-gl.css?v=7">
+<link rel="stylesheet" href="vendor/maplibre-gl.css?v=8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#2e2a26;--ink-mid:#5a5049;--xia:#9a5b2a;--xia-d:#6e3d18;--silk-3:#f5f2e3;--line:rgba(74,64,56,.34)}
@@ -42,7 +42,7 @@ body{font-family:"FangSong","STFangsong","仿宋","Songti SC","SimSun",serif;col
 <div id="m3d"></div>
 <div id="top">
   <div class="brand">三维形胜 · 西域经纬</div>
-  <button class="back" onclick="location.href='index.html?v=7'">◂ 返回舆图</button>
+  <button class="back" onclick="location.href='index.html?v=8'">◂ 返回舆图</button>
 </div>
 <div id="pick"><h4>沿玄奘路线飞览</h4><div id="plist"></div></div>
 <div id="demnote">高程数据不可用 · 已降为平面显示</div>
@@ -52,8 +52,8 @@ body{font-family:"FangSong","STFangsong","仿宋","Songti SC","SimSun",serif;col
 </div>
 <div id="hint">拖拽旋转 · 右键俯仰 · 滚轮缩放 · 真地形上重走葱岭天堑</div>
 
-<script src="vendor/maplibre-gl.js?v=7"></script>
-<script src="data/route_data.js?v=7"></script>
+<script src="vendor/maplibre-gl.js?v=8"></script>
+<script src="data/route_data.js?v=8"></script>
 <script>
 (() => {
   /* 分段折线：跳段断线；去程青蓝 / 归程绛红 */
@@ -154,7 +154,7 @@ body{font-family:"FangSong","STFangsong","仿宋","Songti SC","SimSun",serif;col
     new maplibregl.Popup({ offset: 8 })
       .setLngLat(e.lngLat)
       .setHTML(`<b>${p.name}</b><br>${p.today}${p.li ? " · " + p.li + "里" : ""}<br>` +
-               `<a href="index.html?v=7#g=${encodeURIComponent(p.name)}">国卡 · 循行而读 ↗</a>`)
+               `<a href="index.html?v=8#g=${encodeURIComponent(p.name)}">国卡 · 循行而读 ↗</a>`)
       .addTo(m3);
   });
   m3.on("mouseenter", "dot", () => m3.getCanvas().style.cursor = "pointer");

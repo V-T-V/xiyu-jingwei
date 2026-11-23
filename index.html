@@ -7,8 +7,8 @@
 <meta name="description" content="唐·玄奘译述·辩机撰《大唐西域记》数字人文平台——十二卷百三十八国、方位里数链、玄奘去归程路线舆图、循行而读、全文检索（四库 kanripo KR2k0137）">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="vendor/leaflet.css?v=7">
-<link rel="stylesheet" href="css/main.css?v=7">
+<link rel="stylesheet" href="vendor/leaflet.css?v=8">
+<link rel="stylesheet" href="css/main.css?v=8">
 </head>
 <body>
 
@@ -20,6 +20,8 @@
   <button class="mode active" data-mode="map">舆图</button><span>·</span>
   <button class="mode" data-mode="read">循行</button><span>·</span>
   <button class="mode" data-mode="stats">计量</button><span>·</span>
+  <button class="mode" data-mode="qg">宋云</button><span>·</span>
+  <button class="mode" data-mode="xk">霞客</button><span>·</span>
   <button class="mode" data-mode="about">关于</button>
 </nav>
 <div id="searchwrap">
@@ -74,16 +76,19 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="data/route_data.js?v=7"></script>
-<script src="data/stats.js?v=7"></script>
+<script src="data/route_data.js?v=8"></script>
+<script src="data/stats.js?v=8"></script>
+<script src="data/xref_qg.js?v=8"></script>
+<script src="data/xref_xk.js?v=8"></script>
 <script>window.XYJ_READ = {}; window.XYJTEXT = {};</script>
-<script src="js/config.js?v=7"></script>
-<script src="js/map.js?v=7"></script>
-<script src="js/rail.js?v=7"></script>
-<script src="js/reader.js?v=7"></script>
-<script src="js/search.js?v=7"></script>
-<script src="js/stats.js?v=7"></script>
-<script src="js/bookmarks.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
+<script src="js/config.js?v=8"></script>
+<script src="js/map.js?v=8"></script>
+<script src="js/rail.js?v=8"></script>
+<script src="js/reader.js?v=8"></script>
+<script src="js/search.js?v=8"></script>
+<script src="js/stats.js?v=8"></script>
+<script src="js/bookmarks.js?v=8"></script>
+<script src="js/xref.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 </body>
 </html>
