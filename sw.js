@@ -1,9 +1,10 @@
 /* ═══════════ 西域经纬 · Service Worker ═══════════
    三级缓存（承方舆/霞客经纬）：SHELL 外壳预存 · TEXTS 全文懒存
    （首开后十二卷离线）· TILES 瓦片限额存（stale-while-revalidate）
-   VERSION 与 index.html 的 ?v 同步递增（当前 v1）。 */
+   VERSION 与 index.html 的 ?v 同步递增（bump 时两处同改；tools/offline_check.py 从本行读取）。
+   全文/阅读分片的请求 URL 带 ?v=<XYJ_CONF.version>（恒 v1，仅作标识）：换版靠缓存名 xyj-<VERSION>-* 整体轮换。 */
 
-const VERSION = "v9";
+const VERSION = "v10";
 const SHELL = `xyj-${VERSION}-shell`;
 const TEXTS = `xyj-${VERSION}-texts`;
 const TILES = `xyj-${VERSION}-tiles`;
@@ -11,18 +12,18 @@ const TILE_CAP = 1200;
 
 const SHELL_FILES = [
   "./", "./index.html", "./3d.html", "./manifest.json",
-  "./css/main.css?v=9",
-  "./vendor/maplibre-gl.js?v=9", "./vendor/maplibre-gl.css?v=9",
-  "./data/stats.js?v=9",
-  "./data/xref_qg.js?v=9", "./data/xref_xk.js?v=9",
-  "./js/xref.js?v=9",
+  "./css/main.css?v=10",
+  "./vendor/maplibre-gl.js?v=10", "./vendor/maplibre-gl.css?v=10",
+  "./data/stats.js?v=10",
+  "./data/xref_qg.js?v=10", "./data/xref_xk.js?v=10",
+  "./js/xref.js?v=10",
   "./vendor/leaflet.js", "./vendor/leaflet.css",
-  "./data/route_data.js?v=9",
+  "./data/route_data.js?v=10",
   "./icons/icon-192.png", "./icons/icon-512.png",
-  "./js/config.js?v=9", "./js/map.js?v=9", "./js/rail.js?v=9",
-  "./js/reader.js?v=9", "./js/search.js?v=9",
-  "./js/stats.js?v=9", "./js/bookmarks.js?v=9",
-  "./js/app.js?v=9", "./js/ftworker.js",
+  "./js/config.js?v=10", "./js/map.js?v=10", "./js/rail.js?v=10",
+  "./js/reader.js?v=10", "./js/search.js?v=10",
+  "./js/stats.js?v=10", "./js/bookmarks.js?v=10",
+  "./js/app.js?v=10", "./js/ftworker.js",
 ];
 
 self.addEventListener("install", e => {

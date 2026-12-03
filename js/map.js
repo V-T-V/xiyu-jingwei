@@ -15,6 +15,8 @@ const XJMAP = (() => {
     map = L.map("map", {
       attributionControl: false, zoomControl: true,
       center: [33, 74], zoom: 4,
+      /* 缩放步进 0.25：整数级时全线取景只能落 4 级，路线（52.9–108.9°E）仅占画面四成（主会话亲验） */
+      zoomSnap: 0.25, zoomDelta: 0.5,
       maxBounds: XYJ_CONF.bounds, maxBoundsViscosity: .55,
       worldCopyJump: false,
     });
@@ -22,7 +24,16 @@ const XJMAP = (() => {
     lineLayer.addTo(map);
     dotLayer.addTo(map);
     curLayer.addTo(map);
+    /* 用户尚未动图时，窗口尺寸变化重新取景；动过则尊重用户 */
+    map.on("zoomstart movestart", () => { if (!fitting) userMoved = true; });
+    map.on("resize", () => {
+      if (userMoved || !map) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => fitAll(), 160);
+    });
   }
+
+  let userMoved = false, fitting = false, resizeTimer = 0;
 
   function setBasemap(mode) {
     if (tileLayer) map.removeLayer(tileLayer);
@@ -112,9 +123,33 @@ const XJMAP = (() => {
     }
   }
 
+  /* 界面遮挡区 → fitBounds 内边距：地图通栏 fixed，左栏/顶栏/底栏压在上面，取景须避开（按实际 DOM 量，不手填） */
+  function uiInsets() {
+    const edge = (sel, k) => {
+      const e = document.querySelector(sel);
+      return e ? Math.round(e.getBoundingClientRect()[k]) : 0;
+    };
+    const railRight = Math.min(Math.max(0, edge("#rail", "right")), window.innerWidth * .3);
+    const top = Math.max(edge("#modes", "bottom"), edge("#searchwrap", "bottom"), 0);
+    const fbarTop = edge("#fbar", "top");
+    const bottom = fbarTop > 0 ? Math.max(0, window.innerHeight - fbarTop) : 0;   // 无底栏（断言页简化 DOM）即 0，否则底边距=整屏高、可用高度为负
+    return { paddingTopLeft: [railRight + 24, top + 6], paddingBottomRight: [12, bottom + 6] };
+  }
+
+  /* 全线取景：148 锚点实界，避开界面遮挡区（原先整数级 + 无内边距：路线只占画面四成，长江西缘压在栏下）。
+     纬向各留地理语境：北抵天山（约 44°N）、南含僧伽罗（约 6°N）——assert_route「全图边界覆盖天山—僧伽罗」即此意 */
   function fitAll() {
     const pts = XYJ.seq.filter(a => a.pos).map(a => a.pos);
-    if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(.12), { animate: false });
+    if (!pts.length || !map) return;
+    const b = L.latLngBounds(pts), midLng = b.getCenter().lng;
+    b.extend([44.2, midLng]);
+    b.extend([6.4, midLng]);
+    fitting = true;
+    try {
+      map.fitBounds(b, Object.assign({ animate: false }, uiInsets()));
+    } finally {
+      fitting = false;
+    }
   }
 
   return {

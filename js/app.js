@@ -14,6 +14,7 @@ const XJAPP = (() => {
     XJMAP.onDotClick = onAnchorClick;
     XJMAP.onSelect = () => {};
     XJMAP.render();
+    XJMAP.fitAll();                    /* 入图即全线取景（此前只在底栏「全图」按钮里调，默认视图一直是建图写死的 center/zoom 4） */
     XJRAIL.build();
     XJSEARCH.init();
     XJREADER.onEntry = (v, i, a) => {

@@ -45,10 +45,8 @@ def main():
     # ── 1 版本一致性 ──
     sw = read("sw.js")
     mver = re.search(r'VERSION = "v(\d+)"', sw)
-    voc = re.search(r'V = "(\d+)"', open("tools/offline_check.py", encoding="utf-8").read())
-    ok(voc, "offline_check.py 缺 V 常量")
-    if voc and mver and voc.group(1) != mver.group(1):
-        bad(f"offline_check.V={voc.group(1)} 与 sw VERSION=v{mver.group(1)} 不同步——bump 漏改（教训 13）")
+    ok(re.search(r'^V = .*sw\.js.*VERSION = "v', open("tools/offline_check.py", encoding="utf-8").read(), re.M),
+       "offline_check.V 须从 sw.js VERSION 读取（不手写——教训 13）")
     ok(mver, "sw.js 缺 VERSION 常量")
     ver = mver.group(1) if mver else ""
     files = ["index.html", "sw.js"] + \

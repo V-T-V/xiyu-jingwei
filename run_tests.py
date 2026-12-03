@@ -2,7 +2,7 @@
 python run_tests.py
   1) tools/lint.py         确定性静态检查
   2) 数据断言（≥10 项，python 版；与 tests/assert_data.html 同口径）
-  3) 浏览器断言页提醒（tests/assert_*.html，需 http://127.0.0.1:10000/ 下验看，title=PASS 即绿）
+  3) 浏览器断言页提醒（tests/assert_*.html，需 http://127.0.0.1:10010/ 下验看，title=PASS 即绿）
 """
 import io
 import json
@@ -125,7 +125,7 @@ def main():
         print(f"✗ {len(fails)} 项失败：{fails}")
         sys.exit(1)
     print("✓ 全部通过")
-    print("（serve 后逐页打开，title=PASS 即绿——http://127.0.0.1:10000/tests/assert_data.html）")
+    print("（serve 后逐页打开，title=PASS 即绿——http://127.0.0.1:10010/tests/assert_data.html）")
 
 
 if __name__ == "__main__":

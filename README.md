@@ -33,7 +33,7 @@ run_tests.py               # lint + 数据断言（12 项）
 ## 快速开始
 
 ```bash
-python -m http.server 10000        # 本地端口 10000（注：127.0.0.1 若被占用以 :: 绑定）
+python -m http.server 10010        # 本地端口 10010（10000 常被本机应用占用——如百度网盘，启动前先 netstat 查端口归属，勿盲杀进程）
 python run_tests.py                # lint + 数据断言全绿
 # 浏览器断言页：/tests/assert_{data,route,reader,search}.html → title=PASS
 ```

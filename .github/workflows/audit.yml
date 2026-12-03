@@ -26,14 +26,14 @@ jobs:
           test -x /usr/bin/google-chrome && /usr/bin/google-chrome --version
       - name: 起本地服务
         run: |
-          python -m http.server 10000 --bind 127.0.0.1 &
+          python -m http.server 10010 --bind 127.0.0.1 &
           # 就绪探针：重试只治冷启动竞态，起不来照样红（非吞错）
-          curl -sf --retry 8 --retry-delay 2 --retry-connrefused http://127.0.0.1:10000/index.html -o /dev/null && echo server-up
+          curl -sf --retry 8 --retry-delay 2 --retry-connrefused http://127.0.0.1:10010/index.html -o /dev/null && echo server-up
       - name: 浏览器断言页（无头 dump-dom，title=PASS 即绿）
         run: |
           fail=0
           for page in tests/assert_*.html; do
-            dom="$(/usr/bin/google-chrome --headless=new --disable-gpu --no-first-run               --user-data-dir="$(mktemp -d)" --virtual-time-budget=25000               --dump-dom "http://127.0.0.1:10000/$page")"
+            dom="$(/usr/bin/google-chrome --headless=new --disable-gpu --no-first-run               --user-data-dir="$(mktemp -d)" --virtual-time-budget=25000               --dump-dom "http://127.0.0.1:10010/$page")"
             t="$(printf '%s' "$dom" | grep -o '<title>[^<]*' | head -1)"
             case "$t" in
               "<title>PASS"*) echo "✓ $page ${t#<title>}";;
