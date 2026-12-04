@@ -30,7 +30,8 @@ body{
   background:var(--silk-3)!important;color:var(--ink)!important;
   border-color:var(--line)!important;font-weight:400!important;
 }
-#map .leaflet-control-zoom{border:1px solid var(--line)!important;box-shadow:0 2px 8px rgba(60,45,35,.18)}
+/* 缩放控件挪到左栏右侧、顶栏之下：Leaflet 默认的左上角 (10,10) 被左栏标题整个盖住，建站起两个按钮都点不到（八站同病；旗舰站早已并入右缘控件列）。面板开着时是右幅卷宗，压不着这里 */
+#map .leaflet-control-zoom{margin-left:252px;margin-top:60px;border:1px solid var(--line)!important;box-shadow:0 2px 8px rgba(60,45,35,.18)}
 .paper-wash{position:fixed;inset:0;z-index:1;pointer-events:none;
   background:
     radial-gradient(ellipse 140% 110% at 50% 40%,transparent 52%,rgba(142,43,34,.10) 100%),
@@ -302,3 +303,6 @@ body.night .vname,body.night p.you{color:var(--ink)}
 /* 夜读（承霞客） */
 body.night #pbody.reader p{color:#cfc6b4}
 body.night .quote{background:rgba(120,150,160,.12)}
+@media (max-width:900px){ #map .leaflet-control-zoom{margin-left:202px;margin-top:94px} }
+/* 手机页签不折行：CJK 逐字可断，行宽一挤两字页签就被压成竖排（两字页签被压成上下两行，与底栏同一课）；断点 = 实测自然宽度 459px + 40 余量 */
+@media (max-width:499px){ #modes .mode{white-space:nowrap;padding:6px 5px;letter-spacing:1px;font-size:13px} #modes span{display:none} }
