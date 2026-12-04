@@ -101,6 +101,16 @@ const XJAPP = (() => {
       clearTimeout(timer);
       timer = setTimeout(() => doSearch(searchEl.value.trim()), 220);
     });
+    /* 手机：纲目抽屉开关（学旗舰站 app.js 的 #railtoggle）。再点、点抽屉外、选中条目（哈希变）都收起 */
+    const rt = document.getElementById("railtoggle"), railEl = document.getElementById("rail");
+    if (rt && railEl) {
+      const railClose = () => document.body.classList.remove("rail-open");
+      rt.addEventListener("click", e => { e.stopPropagation(); document.body.classList.toggle("rail-open"); });
+      document.addEventListener("click", e => { if (!railEl.contains(e.target)) railClose(); });
+      window.addEventListener("hashchange", railClose);
+      /* 面板一开抽屉就收：本站各处各自给 #panel 加 .open，逐处补一句不如盯着它的类名（学旗舰站 panels.js 的收起） */
+      new MutationObserver(railClose).observe(document.getElementById("panel"), { attributes: true, attributeFilter: ["class"] });
+    }
   }
 
   function doSearch(q) {

@@ -131,9 +131,12 @@ const XJMAP = (() => {
      基础留白 l/t/r/b = 左栏余量 / 顶栏（页签+检索框实测底缘 85+6）/ 面板余量 / 底栏（实测高 44+6）。 */
   function viewInsets(open) {
     const sz = map.getSize(), ins = { l: 24, t: 91, r: 12, b: 50 };
-    const rr = document.getElementById("rail");
-    if (rr && rr.getBoundingClientRect().width > 0) ins.l = Math.max(ins.l, rr.getBoundingClientRect().right + 24);
-    const pn = document.getElementById("panel");
+    const rr = document.getElementById("rail"), pn = document.getElementById("panel");
+    const tg = document.getElementById("railtoggle");
+    /* 手机抽屉态（「纲目」按钮显示着）：本站取景都传 open:true——面板随后必开，抽屉随即收起、按钮隐去，左栏不必让位。
+       不能量矩形：屏外的左栏宽度照旧 >0，滑动途中还量到半截 */
+    if (tg && getComputedStyle(tg).display !== "none") { /* 不让 */ }
+    else if (rr && rr.getBoundingClientRect().width > 0) ins.l = Math.max(ins.l, rr.getBoundingClientRect().right + 24);
     /* 显示与否看 getClientRects（display:none 即 0）——fixed 定位的元素 offsetParent 恒为 null，拿它判断会把面板整段跳过 */
     if (pn && pn.getClientRects().length && (open === true || pn.classList.contains("open"))){
       /* 抽屉还是卷宗看布局盒上缘：抽屉贴底（上缘落在容器下段），卷宗自顶栏下沿起。不能问计算样式 top 是否为 auto——
