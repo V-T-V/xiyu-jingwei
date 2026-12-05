@@ -4,7 +4,7 @@
    VERSION 与 index.html 的 ?v 同步递增（bump 时两处同改；tools/offline_check.py 从本行读取）。
    全文/阅读分片的请求 URL 带 ?v=<XYJ_CONF.version>（恒 v1，仅作标识）：换版靠缓存名 xyj-<VERSION>-* 整体轮换。 */
 
-const VERSION = "v14";
+const VERSION = "v15";
 const SHELL = `xyj-${VERSION}-shell`;
 const TEXTS = `xyj-${VERSION}-texts`;
 const TILES = `xyj-${VERSION}-tiles`;
@@ -12,18 +12,18 @@ const TILE_CAP = 1200;
 
 const SHELL_FILES = [
   "./", "./index.html", "./3d.html", "./manifest.json",
-  "./css/main.css?v=14",
-  "./vendor/maplibre-gl.js?v=14", "./vendor/maplibre-gl.css?v=14",
-  "./data/stats.js?v=14",
-  "./data/xref_qg.js?v=14", "./data/xref_xk.js?v=14",
-  "./js/xref.js?v=14",
+  "./css/main.css?v=15",
+  "./vendor/maplibre-gl.js?v=15", "./vendor/maplibre-gl.css?v=15",
+  "./data/stats.js?v=15",
+  "./data/xref_qg.js?v=15", "./data/xref_xk.js?v=15",
+  "./js/xref.js?v=15",
   "./vendor/leaflet.js", "./vendor/leaflet.css",
-  "./data/route_data.js?v=14",
+  "./data/route_data.js?v=15",
   "./icons/icon-192.png", "./icons/icon-512.png",
-  "./js/config.js?v=14", "./js/map.js?v=14", "./js/rail.js?v=14",
-  "./js/reader.js?v=14", "./js/search.js?v=14",
-  "./js/stats.js?v=14", "./js/bookmarks.js?v=14",
-  "./js/app.js?v=14", "./js/ftworker.js",
+  "./js/config.js?v=15", "./js/map.js?v=15", "./js/rail.js?v=15",
+  "./js/reader.js?v=15", "./js/search.js?v=15",
+  "./js/stats.js?v=15", "./js/bookmarks.js?v=15",
+  "./js/app.js?v=15", "./js/ftworker.js",
 ];
 
 self.addEventListener("install", e => {

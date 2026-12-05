@@ -101,6 +101,17 @@ const XJAPP = (() => {
       clearTimeout(timer);
       timer = setTimeout(() => doSearch(searchEl.value.trim()), 220);
     });
+    /* 循读栏让位：栏显示着时把高度记到 --rbh、给 body 加 .rb-on，面板底沿随之让开，栏贴在面板正下方（规则见样式表响应式段）。
+       用 ResizeObserver 盯栏的盒子：显示 / 隐去、折行数变了都会触发，不必在各处开合栏的地方逐个补 */
+    const rbEl = document.getElementById("readerbar");
+    if (rbEl && typeof ResizeObserver === "function") {
+      const rbSync = () => {
+        const on = !rbEl.classList.contains("hidden") && rbEl.getBoundingClientRect().width > 0;
+        document.body.classList.toggle("rb-on", on);
+        document.documentElement.style.setProperty("--rbh", (on ? Math.round(rbEl.getBoundingClientRect().height) : 0) + "px");
+      };
+      new ResizeObserver(rbSync).observe(rbEl);
+    }
     /* 手机：纲目抽屉开关（学旗舰站 app.js 的 #railtoggle）。再点、点抽屉外、选中条目（哈希变）都收起 */
     const rt = document.getElementById("railtoggle"), railEl = document.getElementById("rail");
     if (rt && railEl) {
